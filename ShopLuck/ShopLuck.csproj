@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Version>1.0.0</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Loader Condition="'$(Loader)' == ''">MelonLoader</Loader>
+    <OutputPath>bin/$(Loader)/$(Configuration)/</OutputPath>
+    <IntermediateOutputPath>obj/$(Loader)/$(Configuration)/</IntermediateOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Loader)' == 'MelonLoader'">
+    <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
+    <InteropDir>$(GamePath)/MelonLoader/Il2CppAssemblies</InteropDir>
+    <CoreDir>$(GamePath)/MelonLoader/net6</CoreDir>
+    <LoaderAssembly>$(CoreDir)/MelonLoader.dll</LoaderAssembly>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Loader)' == 'BepInEx'">
+    <InteropDir>$(GamePath)/BepInEx/interop</InteropDir>
+    <CoreDir>$(GamePath)/BepInEx/core</CoreDir>
+    <LoaderAssembly>$(CoreDir)/BepInEx.Unity.IL2CPP.dll</LoaderAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Reference Include="$(InteropDir)/*.dll" Exclude="$(InteropDir)/System.*.dll;$(InteropDir)/mscorlib.dll;$(InteropDir)/netstandard.dll" Private="false" />
+    <Reference Include="$(LoaderAssembly);$(CoreDir)/0Harmony.dll;$(CoreDir)/Il2CppInterop.Runtime.dll;$(CoreDir)/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(CoreDir)/BepInEx.Core.dll;$(CoreDir)/BepInEx.Unity.Common.dll;$(CoreDir)/SemanticVersioning.dll" Private="false" Condition="'$(Loader)' == 'BepInEx'" />
+  </ItemGroup>
+  <Target Name="GenerateModVersion" BeforeTargets="CoreCompile">
+    <WriteLinesToFile File="$(IntermediateOutputPath)ModVersion.g.cs"
+                      Lines="namespace ShopLuck { internal static class ModVersion { public const string Value = &quot;$(Version)&quot;%3B } }"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)ModVersion.g.cs" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(Loader)' != 'MelonLoader' and '$(Loader)' != 'BepInEx'" Text="Choose MelonLoader or BepInEx with -p:Loader." />
+    <Error Condition="'$(GamePath)' == '' or !Exists('$(LoaderAssembly)') or !Exists('$(InteropDir)/Assembly-CSharp.dll')" Text="Set -p:GamePath to the Megabonk folder after running the game once with $(Loader) installed." />
+  </Target>
+</Project>
