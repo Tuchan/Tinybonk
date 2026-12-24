@@ -8,10 +8,10 @@ Complete 45 quests to unlock the this upgrade alongside Weapon Slot 2. By defaul
 
 Put the `.dll` in the correct spot after installing a supported mod loader.
 
-| Loader                                                 | DLL path                                |
-| ------------------------------------------------------ | --------------------------------------- |
-| [MelonLoader](https://github.com/LavaGang/MelonLoader) | `Mods/ShopLuck.dll`                     |
-| [BepInEx IL2CPP](https://github.com/bepinex/bepinex)   | `BepInEx/plugins/ShopLuck/ShopLuck.dll` |
+| Loader                                                 | DLL path                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------- |
+| [MelonLoader](https://github.com/LavaGang/MelonLoader) | `Mods/ShopLuck-MelonLoader-<version>.dll`                 |
+| [BepInEx IL2CPP](https://github.com/bepinex/bepinex)   | `BepInEx/plugins/ShopLuck/ShopLuck-BepInEx-<version>.dll` |
 
 ## Configure
 
@@ -30,4 +30,4 @@ dotnet build -c Release -p:Loader=MelonLoader -p:GamePath="path/to/Megabonk"
 dotnet build -c Release -p:Loader=BepInEx -p:GamePath="path/to/Megabonk"
 ```
 
-The DLL is in `bin/<Loader>/Release/ShopLuck.dll`.
+Each build creates `bin/<Loader>/Release/ShopLuck-<Loader>-<version>.dll`.

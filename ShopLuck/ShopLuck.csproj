@@ -9,6 +9,13 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TargetFileName>$(AssemblyName)-$(Loader)-$(Version).dll</TargetFileName>
+    <CopyBuildOutputToOutputDirectory>false</CopyBuildOutputToOutputDirectory>
+    <CopyBuildOutputToPublishDirectory>false</CopyBuildOutputToPublishDirectory>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Loader)' == 'MelonLoader'">
     <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
     <InteropDir>$(GamePath)/MelonLoader/Il2CppAssemblies</InteropDir>
@@ -22,6 +29,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="*.cs" />
+    <None Include="$(IntermediateOutputPath)$(AssemblyName).dll" Condition="'$(Configuration)' == 'Release'"
+          TargetPath="$(TargetFileName)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Reference Include="$(InteropDir)/*.dll" Exclude="$(InteropDir)/System.*.dll;$(InteropDir)/mscorlib.dll;$(InteropDir)/netstandard.dll" Private="false" />
     <Reference Include="$(LoaderAssembly);$(CoreDir)/0Harmony.dll;$(CoreDir)/Il2CppInterop.Runtime.dll;$(CoreDir)/Il2CppInterop.Common.dll" Private="false" />
     <Reference Include="$(CoreDir)/BepInEx.Core.dll;$(CoreDir)/BepInEx.Unity.Common.dll;$(CoreDir)/SemanticVersioning.dll" Private="false" Condition="'$(Loader)' == 'BepInEx'" />
