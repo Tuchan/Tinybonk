@@ -12,6 +12,9 @@ Complete 45 quests to unlock this upgrade alongside Weapon Slot 2. By default, e
 
 ## Install
 
+> [!NOTE]
+> You can install this mod easily through [Thunderstore](https://thunderstore.io/c/megabonk/p/Tuchan/ShopLuck/) using r2modman or similar. Just search for `ShopLuck`.
+
 Put the `.dll` in the correct spot after installing a supported mod loader.
 
 | Loader                                                 | DLL path                                                  |
