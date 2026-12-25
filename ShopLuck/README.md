@@ -2,7 +2,13 @@
 
 Spend silver to increase your starting Luck in Megabonk. Made for [keisre on the Megabonk Discord Server](https://discord.com/channels/1316701502584393738/1421144968050774136/1585561067591831553).
 
-Complete 45 quests to unlock the this upgrade alongside Weapon Slot 2. By default, each of the 20 upgrades adds 3 percentage points of Luck, up to +60%.
+Complete 45 quests to unlock this upgrade alongside Weapon Slot 2. By default, each of the 20 upgrades adds 3 percentage points of Luck, up to +60%.
+
+## Screenshots
+
+![Unlocks Tab](screenshots/shopluck-1.png)
+
+![Settings Tab](screenshots/shopluck-2.png)
 
 ## Install
 
